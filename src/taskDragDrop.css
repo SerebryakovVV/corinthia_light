@@ -1,0 +1,135 @@
+.columnTask { touch-action: none; }
+.columnTask.isDragging { opacity: 0.35; }
+.columnTask.isDragHover {
+  background: #ededed;
+  border-color: #888;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 8%);
+}
+.columnTask.isDragHover .columnTaskChildren { color: var(--accent); }
+body.isDraggingTask,
+body.isDraggingTask * { cursor: grabbing !important; user-select: none !important; }
+body.isMovingTask .columnTask { cursor: wait; }
+body.isDeletingTasks .columnTask { cursor: wait; }
+body.isDraggingTask .columnAddTaskButton { opacity: 0; pointer-events: none; }
+.columnLoading { padding: 6px 8px; color: #929292; font-size: 12px; }
+.taskDropIndicator {
+  position: fixed;
+  z-index: 100;
+  height: 2px;
+  border-radius: 2px;
+  background: #303030;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 8%);
+  pointer-events: none;
+}
+.taskDropIndicator::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: inherit;
+}
+.taskDragPreview {
+  position: fixed;
+  z-index: 101;
+  width: 220px;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 1px solid #ccc;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 6px 22px rgb(0 0 0 / 14%);
+  pointer-events: none;
+}
+.taskDragPreviewName {
+  display: block;
+  color: #303030;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.taskDragPreviewHint { display: block; margin-top: 3px; color: #707070; font-size: 11px; }
+.taskDragPreview.isInvalid { border-color: #d7a3a6; }
+.taskDragPreview.isInvalid .taskDragPreviewHint { color: #b44b50; }
+.taskMoveStatus,
+.columnError {
+  position: fixed;
+  z-index: 20;
+  left: 12px;
+  bottom: 16px;
+  max-width: min(440px, calc(100vw - 360px));
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 7%);
+  font-size: 12px;
+}
+.taskMoveStatus { color: #707070; }
+.columnError { display: flex; align-items: center; gap: 10px; color: #b44b50; }
+.columnError span { overflow-wrap: anywhere; }
+.columnTask.isMultiSelected {
+  background: #e5e5e5;
+  border-color: #aaa;
+  color: var(--accent);
+}
+.columnTask.isMultiSelected:hover { background: #ddd; }
+.columnTask.isMultiSelected.isDragHover { border-color: #666; }
+body.isSelectingTasks,
+body.isSelectingTasks * { user-select: none !important; cursor: crosshair !important; }
+.taskSelectionMarquee {
+  position: fixed;
+  z-index: 99;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1px solid #666;
+  background: rgb(0 0 0 / 10%);
+}
+.taskSelectionStatus {
+  position: fixed;
+  z-index: 20;
+  bottom: 16px;
+  left: 12px;
+  max-width: calc(100vw - 380px);
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 96%);
+  color: #707070;
+  font-size: 11px;
+  pointer-events: none;
+}
+.taskSelectionMenu {
+  position: fixed;
+  z-index: 110;
+  box-sizing: border-box;
+  min-width: 176px;
+  max-width: min(300px, calc(100vw - 8px));
+  padding: 5px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 7px 24px rgb(0 0 0 / 16%);
+}
+.taskSelectionMenuCount { padding: 4px 8px 7px; color: #858585; font-size: 11px; }
+.taskSelectionDelete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #b44b50;
+  text-align: left;
+  cursor: pointer;
+}
+.taskSelectionDelete:hover,
+.taskSelectionDelete:focus-visible { outline: none; background: #fbedee; }
+.taskSelectionDelete:disabled { opacity: .6; cursor: wait; }
+.taskSelectionMenuError { padding: 6px 8px; color: #b44b50; font-size: 12px; overflow-wrap: anywhere; }
+

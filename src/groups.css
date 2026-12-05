@@ -1,0 +1,85 @@
+.groupsHeading { margin: 0 0 12px; color: #626262; font-size: 13px; font-weight: 600; }
+.unsortedBlock { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.groupCreate input, .groupRename input {
+  display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface);
+  color: inherit; font-size: 13px; line-height: 20px;
+}
+.unsortedName::placeholder, .groupCreate input::placeholder { color: #999; }
+#groupsScreen ul { list-style: none; padding: 0; margin: 0; }
+.unsortedEditor { border: 1px solid var(--border); border-radius: 7px; background: var(--surface); overflow: hidden; }
+.unsortedEditor:focus-within { border-color: var(--field-focus-border); box-shadow: var(--field-focus-shadow); }
+.unsortedRow { border-bottom: 1px solid #ececec; }
+.unsortedRowControls { position: relative; min-width: 0; }
+.unsortedName {
+  display: block; flex: 1; width: 100%; min-width: 0; min-height: 36px; padding: 8px 10px; box-sizing: border-box;
+  border: 0; border-radius: 0; background: transparent; color: inherit; font-size: 13px; line-height: 20px;
+  resize: none; overflow: hidden; overflow-wrap: anywhere;
+}
+.unsortedName:focus { background: #fafafa; outline: none; }
+.unsortedActions { position: absolute; top: 4px; right: 2px; display: flex; border-radius: 4px;
+  background: rgb(255 255 255 / 92%); opacity: 0; pointer-events: none; }
+.unsortedRow:hover .unsortedActions, .unsortedRow:focus-within .unsortedActions, .unsortedRow.isFiling .unsortedActions { opacity: 1; pointer-events: auto; }
+.unsortedName:focus + .unsortedActions { opacity: 0; pointer-events: none; }
+.unsortedEditor .sidebarMessage { margin: 4px 10px 8px; }
+.unsortedDraftRow { min-height: 36px; }
+.groupsEmpty { margin: 8px 0; color: #888; font-size: 12px; line-height: 1.6; }
+.taskGroupsBlock { margin-top: 22px; }
+.groupCreate { display: flex; align-items: stretch; gap: 6px; margin-bottom: 16px; }
+.groupCreate > .taskButton { flex: 0 0 34px; padding: 4px; }
+.taskGroup { position: relative; margin-bottom: 8px; }
+.taskGroupHeading { display: flex; align-items: center; gap: 2px; margin: 0; font-size: 13px; font-weight: 500; }
+.taskGroupHeading > [hidden] { display: none; }
+.taskGroupTitle { flex: 1; min-width: 0; margin: 0; font: inherit; }
+.groupRename { display: flex; align-items: center; flex: 1; min-width: 0; gap: 2px; }
+.groupRename input { padding: 5px 6px; }
+.taskGroupRename[aria-disabled="true"] { opacity: .4; cursor: default; background: transparent; }
+.taskGroupToggle { display: flex; align-items: center; gap: 6px; width: 100%; padding: 8px 3px;
+  border: 0; border-radius: 5px; background: transparent; color: #444; font: inherit; text-align: left; cursor: pointer; }
+.taskGroupToggle:hover:enabled { background: #efefef; }
+.taskGroupToggle > svg { flex-shrink: 0; color: #888; }
+.taskGroupName { min-width: 0; flex: 1; overflow-wrap: anywhere; }
+.taskGroupCount { color: #999; font-size: 11px; font-variant-numeric: tabular-nums; }
+.taskGroupContent { margin-left: 26px; padding-left: 8px; border-left: 1px solid var(--border); }
+.groupTaskRow { position: relative; display: flex; align-items: flex-start; gap: 1px; }
+.groupTaskLink { display: block; flex: 1; min-width: 0; width: 100%; padding: 6px; box-sizing: border-box; border: 0; border-radius: 4px;
+  background: transparent; color: inherit; font-size: 13px; line-height: 20px; text-align: left;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.groupTaskLink:hover:enabled { background: var(--selection); color: var(--accent); }
+.groupTaskLink:disabled, .taskGroupToggle:disabled { opacity: .6; cursor: wait; }
+.groupReorderHandle { display: inline-flex; flex: 0 0 18px; align-items: center; justify-content: center;
+  align-self: flex-start; width: 18px; min-height: 32px; padding: 0; border: 0; border-radius: 4px;
+  background: transparent; color: #aaa; cursor: grab; touch-action: none; }
+.taskGroupHeading > .groupReorderHandle { min-height: 35px; }
+.groupReorderHandle:hover { color: #333; background: #eee; }
+.groupReorderHandle[aria-disabled="true"] { cursor: default; opacity: .4; }
+.groupReorderHandle:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; color: #222; }
+body.isReorderingGroup, body.isReorderingGroup * { cursor: grabbing !important; user-select: none; }
+.isReorderSource { opacity: .4; }
+.isDropBefore::before, .isDropAfter::after { content: ""; position: absolute; z-index: 1; left: 0; right: 0;
+  height: 2px; background: var(--accent); border-radius: 2px; pointer-events: none; }
+.isDropBefore::before { top: -2px; }
+.isDropAfter::after { bottom: -2px; }
+.inboxParentPicker { margin: 0 8px 8px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.inboxParentHeading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; color: #666; font-size: 11px; }
+.inboxCancel { padding: 2px; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-size: 11px; }
+.parentOptions { max-height: 200px; overflow-y: auto; }
+.inboxActiveParent { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; width: 100%; margin: 2px 0 10px; padding: 7px 9px; text-align: left; }
+.inboxActiveParentName { display: block; max-width: 100%; font-size: 11px; color: #888; overflow-wrap: anywhere; }
+.taskGroupMembership { margin: 18px 0; }
+.taskGroupMembershipToggle { display: flex; align-items: center; gap: 7px; width: 100%; padding: 4px 0; border: 0;
+  border-radius: 4px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.taskGroupMembershipToggle > svg { color: #888; }
+.taskGroupMembershipToggle:hover { color: var(--accent); }
+.taskGroupChoices { display: flex; flex-direction: column; gap: 7px; }
+.taskGroupChoice { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #444; overflow-wrap: anywhere; cursor: pointer; }
+.taskGroupChoice input { flex-shrink: 0; margin: 0; width: 14px; height: 14px; accent-color: var(--accent); }
+.groupCreate input:focus, .groupRename input:focus {
+  border-color: var(--field-focus-border); outline: none; box-shadow: var(--field-focus-shadow);
+}
+.taskGroupToggle:focus-visible, .taskGroupMembershipToggle:focus-visible, .groupTaskLink:focus-visible, .inboxCancel:focus-visible, .taskGroupChoice input:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 1px;
+}
+@media (hover: none) {
+  .unsortedActions { opacity: 1; pointer-events: auto; }
+}

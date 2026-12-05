@@ -1,0 +1,17 @@
+[package]
+name = "corinthia-light"
+version = "0.1.0"
+description = "A focused task manager with nested columns and groups"
+edition = "2021"
+
+[lib]
+name = "corinthia_light_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "~2.11.5", features = [] }
+serde = { version = "1", features = ["derive"] }
+rusqlite = { version = "0.40.2", features = ["bundled"] }

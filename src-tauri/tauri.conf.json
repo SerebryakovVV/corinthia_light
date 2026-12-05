@@ -1,0 +1,35 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Corinthia Light",
+  "version": "0.1.0",
+  "identifier": "com.sereb.corinthia-light",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1422",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Corinthia Light",
+        "width": 1200,
+        "height": 760
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/corinthia/32x32.png",
+      "icons/corinthia/128x128.png",
+      "icons/corinthia/128x128@2x.png",
+      "icons/corinthia/icon.icns",
+      "icons/corinthia/icon.ico"
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebarScroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+#pathsBar {
+  position: static;
+  flex-shrink: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--sidebar-surface);
+}
+
+.sidebarPathsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.savedPathCircles {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 3px;
+}
+
+.savedPathCircle {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.savedPathCircle > span {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--path-color);
+}
+
+.randomTaskButton {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #858585;
+  cursor: pointer;
+}
+
+.randomTaskButton:hover { background: #eaeaea; color: var(--accent); }
+.randomTaskButton:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.randomTaskButton:disabled,
+body.isDraggingTask .randomTaskButton,
+body.isMovingTask .randomTaskButton { cursor: default; opacity: 0.6; }
+
+.savedPathCircle:hover { background: #eaeaea; }
+.savedPathCircle[aria-current="true"] { border-color: var(--path-color); }
+.savedPathCircle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.savedPathCircle:disabled,
+body.isDraggingTask .savedPathCircle,
+body.isMovingTask .savedPathCircle { cursor: default; opacity: 0.6; }
+
+.savedPathNote {
+  margin: 1px 0;
+  color: #858585;
+  font-size: 11px;
+  line-height: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.savedPathNote.isError { color: #b44b50; }
+
+.savedPathRetry {
+  padding: 0 4px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--accent);
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.savedPathRetry:hover { text-decoration: underline; }
+.savedPathRetry:focus-visible { outline: 2px solid var(--focus); }
+
